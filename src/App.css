@@ -1,0 +1,315 @@
+:root {
+  --safe-area-inset-top: env(safe-area-inset-top);
+  --safe-area-inset-right: env(safe-area-inset-right);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom);
+  --safe-area-inset-left: env(safe-area-inset-left);
+}
+
+body {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+#root {
+  flex-grow: 1;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+
+  height: 100%;
+}
+
+.strip {
+  flex-grow: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.page {
+  flex-grow: 1;
+  padding: 16px;
+  background: hsl(200, 10%, 90%);
+  position: relative;
+}
+
+.button-group {
+  display: flex;
+  gap: 16px;
+}
+
+/** actual insets */
+
+.inset {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.inset.top {
+  background: hsl(0, 50%, 60%);
+  height: var(--safe-area-inset-top);
+}
+
+.inset.bottom {
+  background: hsl(0, 50%, 60%);
+  height: var(--safe-area-inset-bottom);
+}
+
+.inset.left {
+  background: hsl(100, 50%, 60%);
+  width: var(--safe-area-inset-left);
+}
+
+.inset.right {
+  background: hsl(100, 50%, 60%);
+  width: var(--safe-area-inset-right);
+}
+
+/* page heights */
+
+.page-heights {
+  position: absolute;
+  left: 75%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 64px;
+}
+
+.page-height {
+  border-radius: 4px;
+  width: 4px;
+  margin-top: calc(-1 * var(--safe-area-inset-top) - 16px);
+  position: relative;
+  background: var(--color);
+}
+
+.page-height::before {
+  border-radius: 4px;
+  content: "";
+  height: 4px;
+  width: 32px;
+  background: var(--color);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.page-height::after {
+  border-radius: 4px;
+  content: "";
+  height: 4px;
+  width: 32px;
+  background: var(--color);
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.page-height .inner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 4px;
+  border: 2px solid var(--color);
+  padding: 0 4px;
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.page-height span.size {
+  font-size: 0.75rem;
+}
+
+.vh {
+  height: 100vh;
+}
+
+.lvh {
+  height: 100lvh;
+}
+
+.svh {
+  height: 100svh;
+}
+
+.dvh {
+  height: 100dvh;
+}
+
+/** inset markers */
+
+.inset-markers {
+  position: absolute;
+  inset: 0;
+}
+
+.inset-marker {
+  position: absolute;
+}
+
+.inset-marker::before {
+  content: "";
+  position: absolute;
+  background: var(--color);
+}
+
+.inset-marker .inner {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  text-align: center;
+  background: white;
+  border-radius: 4px;
+  border: 2px solid var(--color);
+  padding: 0 4px;
+}
+
+.inset-marker span.size {
+  font-size: 0.9rem;
+}
+
+.inset-marker.top {
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.inset-marker.top::before {
+  height: 16px;
+  width: 4px;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.inset-marker.bottom {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.inset-marker.bottom::before {
+  height: 16px;
+  width: 4px;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.inset-marker.left {
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.inset-marker.left::before {
+  height: 4px;
+  width: 16px;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.inset-marker.right {
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.inset-marker.right::before {
+  height: 4px;
+  width: 16px;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/** fixed markers */
+
+.fixed-markers {
+  position: fixed;
+  inset: 0;
+}
+
+.fixed-marker {
+  position: absolute;
+}
+
+.fixed-marker .inner {
+  white-space: nowrap;
+  text-align: center;
+  background: white;
+  border-radius: 4px;
+  border: 2px solid var(--color);
+  padding: 0 4px;
+}
+
+.fixed-marker.bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.fixed-marker.top-right {
+  top: 0;
+  right: 0;
+}
+
+/** sticky markers */
+
+.sticky-markers {
+  position: absolute;
+  inset: 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sticky-marker {
+  position: absolute;
+  width: min-content;
+}
+
+.sticky-marker .inner {
+  white-space: nowrap;
+  text-align: center;
+  background: white;
+  border-radius: 4px;
+  border: 2px solid var(--color);
+  padding: 0 4px;
+}
+
+.sticky-marker.top-left {
+  position: sticky;
+  top: 0;
+  margin-right: auto;
+}
+
+.sticky-marker.bottom-right {
+  position: sticky;
+  bottom: 0;
+  margin-left: auto;
+}
+
+/** inner page */
+
+.sticky {
+  position: sticky;
+  top: calc(16px + var(--safe-area-inset-top));
+}
+
+input {
+  padding: 8px;
+}
